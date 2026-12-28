@@ -57,6 +57,41 @@
 "News" = "News";
 "Settings" = "Settings";
 "System Status" = "System Status";
+"All" = "All";
+"Discover" = "Discover";
+"IPA Stores" = "IPA Stores";
+"Browse popular IPA stores" = "Browse popular IPA stores";
+"Search IPA stores" = "Search IPA stores";
+"Saved" = "Saved";
+"No saved stores yet" = "No saved stores yet";
+"No stores match your search" = "No stores match your search";
+"Safety" = "Safety";
+"Remove from saved" = "Remove from saved";
+"Save store" = "Save store";
+"Editorial picks, not a live popularity ranking. Confirm current iOS support and signing requirements on each official site before installing." = "Editorial picks, not a live popularity ranking. Confirm current iOS support and signing requirements on each official site before installing.";
+"Repositories" = "Repositories";
+"Browse apps from repositories" = "Browse apps from repositories";
+"Featured App" = "Featured App";
+"a-Shell" = "a-Shell";
+"A Unix-like terminal for iPhone and iPad. View the official project page and App Store listing." = "A Unix-like terminal for iPhone and iPad. View the official project page and App Store listing.";
+"My Repositories" = "My Repositories";
+"Add an AltStore-compatible source to browse its apps" = "Add an AltStore-compatible source to browse its apps";
+"Only add sources you trust; repository listings are not a safety guarantee." = "Only add sources you trust; repository listings are not a safety guarantee.";
+"Add Repository" = "Add Repository";
+"Enter an HTTPS AltStore repository URL" = "Enter an HTTPS AltStore repository URL";
+"Enter a valid HTTPS repository URL" = "Enter a valid HTTPS repository URL";
+"Repository already added" = "Repository already added";
+"Repository added" = "Repository added";
+"This source is not a supported AltStore repository" = "This source is not a supported AltStore repository";
+"This source contains no valid apps" = "This source contains no valid apps";
+"The source redirected to a non-secure address" = "The source redirected to a non-secure address";
+"No apps in this repository" = "No apps in this repository";
+"Loading repository" = "Loading repository";
+"Unable to load repository" = "Unable to load repository";
+"Download & Install" = "Download & Install";
+"Download IPA" = "Download IPA";
+"Invalid IPA download link" = "Invalid IPA download link";
+"Unable to read app details" = "Unable to read app details";
 
 //////////////////////////
 //     APPS & BOOKS     //

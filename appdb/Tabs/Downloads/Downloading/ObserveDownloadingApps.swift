@@ -29,7 +29,7 @@ class ObserveDownloadingApps {
     var onAdded: ((_ app: DownloadingApp) -> Void)?
     var onRemoved: ((_ app: DownloadingApp) -> Void)?
 
-    func addDownload(url: String, filename: String, icon: String) {
+    func addDownload(url: String, filename: String, icon: String, completion: ((_ error: String?) -> Void)? = nil) {
         var app: DownloadingApp?
 
         downloadBackgroundTask = BackgroundTaskUtil()
@@ -58,6 +58,7 @@ class ObserveDownloadingApps {
             } else {
                 Messages.shared.showSuccess(message: "File downloaded successfully, added to Library".localized())
             }
+            completion?(error)
 
             if let app = app, let index = self.apps.firstIndex(of: app) {
                 self.apps.remove(at: index)

@@ -159,6 +159,8 @@
 		813F018D2A7C02C2008DCA2E /* AltStoreRepoAppCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F017C2A7C02C2008DCA2E /* AltStoreRepoAppCell.swift */; };
 		813F018E2A7C02C2008DCA2E /* AltStoreRepoApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F017D2A7C02C2008DCA2E /* AltStoreRepoApps.swift */; };
 		813F018F2A7C02C2008DCA2E /* AltStoreRepos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F017E2A7C02C2008DCA2E /* AltStoreRepos.swift */; };
+		A7B63B1A2C0D4F1E9A0B1C2D /* IPAStoreDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B63B192C0D4F1E9A0B1C2D /* IPAStoreDirectory.swift */; };
+		A7B63B1C2C0D4F1E9A0B1C2D /* IPARepositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B63B1B2C0D4F1E9A0B1C2D /* IPARepositories.swift */; };
 		813F01902A7C02C2008DCA2E /* MyDylibs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F01802A7C02C2008DCA2E /* MyDylibs.swift */; };
 		813F01912A7C02C2008DCA2E /* MyDylibs+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F01812A7C02C2008DCA2E /* MyDylibs+Extension.swift */; };
 		813F01922A7C02C2008DCA2E /* EnterpriseCertChooser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F01832A7C02C2008DCA2E /* EnterpriseCertChooser.swift */; };
@@ -522,6 +524,8 @@
 		813F017C2A7C02C2008DCA2E /* AltStoreRepoAppCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AltStoreRepoAppCell.swift; sourceTree = "<group>"; };
 		813F017D2A7C02C2008DCA2E /* AltStoreRepoApps.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AltStoreRepoApps.swift; sourceTree = "<group>"; };
 		813F017E2A7C02C2008DCA2E /* AltStoreRepos.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AltStoreRepos.swift; sourceTree = "<group>"; };
+		A7B63B192C0D4F1E9A0B1C2D /* IPAStoreDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPAStoreDirectory.swift; sourceTree = "<group>"; };
+		A7B63B1B2C0D4F1E9A0B1C2D /* IPARepositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPARepositories.swift; sourceTree = "<group>"; };
 		813F01802A7C02C2008DCA2E /* MyDylibs.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyDylibs.swift; sourceTree = "<group>"; };
 		813F01812A7C02C2008DCA2E /* MyDylibs+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MyDylibs+Extension.swift"; sourceTree = "<group>"; };
 		813F01832A7C02C2008DCA2E /* EnterpriseCertChooser.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EnterpriseCertChooser.swift; sourceTree = "<group>"; };
@@ -1457,6 +1461,8 @@
 			children = (
 				818A559E20583D4600162E51 /* Settings.swift */,
 				8115465920826AA50031C9DA /* Settings+Sections.swift */,
+				A7B63B192C0D4F1E9A0B1C2D /* IPAStoreDirectory.swift */,
+				A7B63B1B2C0D4F1E9A0B1C2D /* IPARepositories.swift */,
 				81324067205BD86000945CE9 /* Settings+StaticCells.swift */,
 				819EC27420A7249F007138CF /* Acknowledgements */,
 				818763BD2676299800049F58 /* Device Chooser */,
@@ -2359,6 +2365,8 @@
 				8167A6131DAC246000F96AC2 /* AppDelegate.swift in Sources */,
 				81AB37AE1DAC30BD003A586F /* TabBarController.swift in Sources */,
 				8115465A20826AA50031C9DA /* Settings+Sections.swift in Sources */,
+				A7B63B1A2C0D4F1E9A0B1C2D /* IPAStoreDirectory.swift in Sources */,
+				A7B63B1C2C0D4F1E9A0B1C2D /* IPARepositories.swift in Sources */,
 				81F1FE7F1E5AF12400C1CD44 /* DismissableModalNavController.swift in Sources */,
 				81876E2F227B192B00E27CB8 /* Library+Extension.swift in Sources */,
 				81324068205BD86000945CE9 /* Settings+StaticCells.swift in Sources */,

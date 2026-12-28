@@ -58,6 +58,15 @@ extension Settings {
 
     var commonSections: [StaticSection] {
         [
+            StaticSection(header: .title("Discover".localized()), rows: [
+                StaticRow(text: "IPA Stores".localized(), detailText: "Browse popular IPA stores".localized(), selection: { [unowned self] _ in
+                    self.push(IPAStoreDirectory())
+                }, accessory: .disclosureIndicator, cellClass: SimpleSubtitleCell.self),
+                StaticRow(text: "Repositories".localized(), detailText: "Browse apps from repositories".localized(), selection: { [unowned self] _ in
+                    self.push(IPARepositoriesController())
+                }, accessory: .disclosureIndicator, cellClass: SimpleSubtitleCell.self)
+            ]),
+
             StaticSection(header: .title("Support".localized()), rows: [
                 StaticRow(text: "News".localized(), selection: { [unowned self] _ in
                     self.push(News())
