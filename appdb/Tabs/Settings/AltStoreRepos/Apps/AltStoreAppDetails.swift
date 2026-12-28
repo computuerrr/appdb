@@ -15,6 +15,8 @@ class AltStoreAppDetails: LoadingTableView {
     var currentInstallButton: RoundedButton?
 
     var app: AltStoreApp!
+    var allowsDownload = false
+    private var downloadButton: UIBarButtonItem?
     var descriptionCollapsed = true
     var changelogCollapsed = true
 
@@ -22,9 +24,10 @@ class AltStoreAppDetails: LoadingTableView {
     var details: [DetailsCell] = []
 
     // Init dynamically - fetch info from API
-    convenience init(item: AltStoreApp) {
+    convenience init(item: AltStoreApp, allowsDownload: Bool = false) {
         self.init(style: .plain)
         self.app = item
+        self.allowsDownload = allowsDownload
     }
 
     override func viewDidLoad() {
@@ -38,6 +41,17 @@ class AltStoreAppDetails: LoadingTableView {
 
         setUp()
         initializeCells()
+
+        if allowsDownload {
+            if let header = header.first as? DetailsHeader {
+                header.installButton?.setTitle("Download & Install".localized().uppercased(), for: .normal)
+            }
+            let button = UIBarButtonItem(title: "Download IPA".localized(), style: .plain, target: self, action: #selector(downloadIPA))
+            downloadButton = button
+            var buttons = navigationItem.rightBarButtonItems ?? []
+            buttons.insert(button, at: 0)
+            navigationItem.rightBarButtonItems = buttons
+        }
     }
 
     // MARK: - Table view data source
@@ -99,33 +113,67 @@ class AltStoreAppDetails: LoadingTableView {
         actualInstall(sender: currentInstallButton!)
     }
 
+    @objc private func downloadIPA() {
+        guard URL(string: app.downloadURL)?.scheme?.lowercased() == "https" else {
+            Messages.shared.showError(message: "Invalid IPA download link".localized(), context: .viewController(self))
+            return
+        }
+
+        downloadButton?.isEnabled = false
+        downloadButton?.title = "Downloading...".localized()
+        ObserveDownloadingApps.shared.addDownload(url: app.downloadURL, filename: app.name + ".ipa", icon: app.image) { [weak self] _ in
+            DispatchQueue.main.async {
+                self?.downloadButton?.isEnabled = true
+                self?.downloadButton?.title = "Download IPA".localized()
+            }
+        }
+    }
+
     private func actualInstall(sender: RoundedButton) {
         func setButtonTitle(_ text: String) {
             sender.setTitle(text.localized().uppercased(), for: .normal)
         }
+        let readyTitle = allowsDownload ? "Download & Install" : "Install"
 
         if Preferences.deviceIsLinked {
             setButtonTitle("Requesting...")
 
             func install(_ app: AltStoreApp, additionalOptions: [AdditionalInstallationParameters: Any] = [:]) {
-                API.customInstall(ipaUrl: app.downloadURL, type: .altstore, iconUrl: app.image, bundleId: app.bundleId, name: app.name,  additionalOptions: additionalOptions) { [weak self] error in
-                    guard let self = self else { return }
+                func requestInstallation() {
+                    setButtonTitle("Requesting...")
+                    API.customInstall(ipaUrl: app.downloadURL, type: .altstore, iconUrl: app.image, bundleId: app.bundleId, name: app.name,  additionalOptions: additionalOptions) { [weak self] error in
+                        guard let self = self else { return }
 
-                    if let error = error {
-                        Messages.shared.showError(message: error.prettified, context: .viewController(self))
-                        delay(0.3) {
-                            setButtonTitle("Install")
+                        if let error = error {
+                            Messages.shared.showError(message: error.prettified, context: .viewController(self))
+                            delay(0.3) {
+                                setButtonTitle(readyTitle)
+                            }
+                        } else {
+                            setButtonTitle("Requested")
+
+                            if #available(iOS 10.0, *) { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+
+                            Messages.shared.showSuccess(message: "Installation has been queued to your device".localized(), context: .viewController(self))
+
+                            delay(5) {
+                                setButtonTitle(readyTitle)
+                            }
                         }
+                    }
+                }
+
+                guard allowsDownload else {
+                    requestInstallation()
+                    return
+                }
+
+                setButtonTitle("Downloading...")
+                ObserveDownloadingApps.shared.addDownload(url: app.downloadURL, filename: app.name + ".ipa", icon: app.image) { error in
+                    if error == nil {
+                        requestInstallation()
                     } else {
-                        setButtonTitle("Requested")
-
-                        if #available(iOS 10.0, *) { UINotificationFeedbackGenerator().notificationOccurred(.success) }
-
-                        Messages.shared.showSuccess(message: "Installation has been queued to your device".localized(), context: .viewController(self))
-
-                        delay(5) {
-                            setButtonTitle("Install")
-                        }
+                        setButtonTitle(readyTitle)
                     }
                 }
             }
@@ -145,7 +193,7 @@ class AltStoreAppDetails: LoadingTableView {
                 // If vc.cancelled is true, modal was dismissed either through 'Cancel' button or background tap
                 segue.eventListeners.append { event in
                     if case .didHide = event, vc.cancelled {
-                        setButtonTitle("Install")
+                        setButtonTitle(readyTitle)
                     }
                 }
 
@@ -168,7 +216,7 @@ class AltStoreAppDetails: LoadingTableView {
             setButtonTitle("Checking...")
             delay(0.3) {
                 Messages.shared.showError(message: "Please authorize app from Settings first".localized(), context: .viewController(self))
-                setButtonTitle("Install")
+                setButtonTitle(readyTitle)
             }
         }
     }
